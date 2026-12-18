@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Шашки</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="game.js" defer></script>
+</head>
+<body>
+<main class="app">
+    <header class="heading">
+        <h1>Шашки</h1>
+        <p>Два игрока за одним компьютером</p>
+    </header>
+    <div class="layout">
+        <section class="game" aria-label="Игровая доска">
+            <div class="game-state">
+                <p id="turn" aria-live="polite">Создайте или откройте партию</p>
+                <span id="game-id"></span>
+            </div>
+            <canvas id="board" width="640" height="640" tabindex="0"
+                    aria-label="Доска шашек 8 на 8" aria-describedby="board-help">
+                Для отображения игрового поля требуется браузер с поддержкой Canvas.
+            </canvas>
+            <p id="board-help">Щёлкните по фигуре и клетке назначения. С клавиатуры используйте стрелки и Enter.</p>
+            <p id="feedback" role="status"></p>
+        </section>
+        <aside class="controls">
+            <section class="panel">
+                <h2>Новая партия</h2>
+                <form id="new-game">
+                    <label for="white-name">Белые</label>
+                    <input id="white-name" name="whiteName" placeholder="Имя первого игрока"
+                           maxlength="100" required autocomplete="off">
+                    <label for="black-name">Чёрные</label>
+                    <input id="black-name" name="blackName" placeholder="Имя второго игрока"
+                           maxlength="100" required autocomplete="off">
+                    <button type="submit">Начать партию</button>
+                </form>
+            </section>
+            <section class="panel">
+                <h2>Сохранённая партия</h2>
+                <form id="open-game">
+                    <label for="open-id">Номер партии</label>
+                    <input id="open-id" inputmode="numeric" pattern="[0-9]+" required autocomplete="off">
+                    <button type="submit" class="secondary">Открыть партию</button>
+                </form>
+            </section>
+            <details class="panel rules">
+                <summary>Правила игры</summary>
+                <p>Белые ходят первыми. Простая шашка ходит на одну клетку вперёд по диагонали, дамка — на одну в любом направлении по диагонали.</p>
+                <p>Взятие обязательно. Шашка и дамка берут прыжком через соседнюю фигуру в любую сторону по диагонали. Серию продолжает та же фигура.</p>
+                <p>На последней горизонтали шашка сразу становится дамкой. Побеждает сторона, оставившая соперника без фигур или допустимого хода.</p>
+            </details>
+        </aside>
+    </div>
+</main>
+</body>
+</html>

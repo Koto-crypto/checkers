@@ -1,0 +1,45 @@
+:root {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #202b27;
+    background: #f2f1eb;
+    color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.app { max-width: 1050px; margin: auto; padding: 32px 24px; }
+.heading h1 { margin: 0; font: bold clamp(2.25rem, 5vw, 3.8rem) Georgia, serif; }
+.heading p { margin: 6px 0 22px; color: #48564e; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); gap: 26px; align-items: start; }
+.game-state {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 12px;
+    min-height: 46px;
+}
+.game-state p { font-weight: 650; margin: 0 0 9px; }
+#game-id { color: #48564e; white-space: nowrap; }
+canvas { width: 100%; height: auto; display: block; border-radius: 7px; background: #4a6b58; }
+canvas:focus-visible { outline: 3px solid #205947; outline-offset: 4px; }
+#board-help, #feedback { margin: 11px 0 0; font-size: .9rem; }
+#board-help { color: #48564e; }
+#feedback { min-height: 1.4em; font-weight: 650; }
+#feedback.error { color: #8b2a21; }
+.controls { display: grid; gap: 12px; }
+.panel { padding: 16px; border: 1px solid #d9ddd4; border-radius: 9px; background: #fffefa; }
+h2 { font-size: 1.05rem; margin: 0 0 12px; }
+form { display: grid; gap: 6px; }
+label { font-weight: 600; font-size: .875rem; }
+input, button { min-height: 41px; font: inherit; border-radius: 5px; }
+input { border: 1px solid #9aa89c; padding: 8px 10px; width: 100%; min-width: 0; margin-bottom: 5px; }
+button { border: 1px solid #255945; background: #255945; color: #fff; font-weight: 650; cursor: pointer; padding: 7px 12px; }
+button:hover:not(:disabled) { background: #194332; color: #fff; }
+button.secondary { background: #fffefa; color: #255945; }
+button:disabled { opacity: .65; cursor: wait; }
+.rules summary { cursor: pointer; font-weight: 650; }
+.rules p { margin: 10px 0 0; line-height: 1.45; font-size: .9rem; }
+@media (max-width: 720px) {
+    .app { padding: 18px 14px; }
+    .layout { grid-template-columns: 1fr; gap: 12px; }
+}
